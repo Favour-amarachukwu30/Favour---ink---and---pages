@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Favour Ink &amp; Pages — quietly written. beautifully delivered.</title>
+<meta name="description" content="A quiet writing studio. Ebooks, playbooks, lead magnets, ghostwriting, and copywriting across personal development, faith, tech, AI, and edtech." />
+<meta property="og:title" content="Favour Ink &amp; Pages" />
+<meta property="og:description" content="quietly written. beautifully delivered." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230F2A55'/><text x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='600' fill='%23C79F46' letter-spacing='0.5'>F</text></svg>" />
+
+<style>
+  /* ============ TOKENS ============ */
+  :root {
+    --blue: #0F2A55;
+    --blue-deep: #0A1F40;
+    --blue-soft: #2A4170;
+    --gold: #C79F46;
+    --gold-deep: #A07F2E;
+    --white: #FFFFFF;
+    --peach: #F7E6D4;
+    --peach-soft: #FBF1E4;
+    --cream: #FAF6EE;
+    --ink: #1A2238;
+    --muted: #6E6E6E;
+    --hairline: #E8DCC6;
+    --gold-soft: rgba(199, 159, 70, 0.55);
+
+    --font-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --max-width: 1200px;
+    --reading-width: 680px;
+
+    --fs-body: clamp(16px, 1.05vw + 0.6rem, 18px);
+    --fs-small: clamp(13px, 0.4vw + 0.7rem, 14px);
+    --fs-eyebrow: clamp(11px, 0.2vw + 0.6rem, 12px);
+    --fs-lead: clamp(18px, 0.6vw + 1rem, 22px);
+    --fs-h3: clamp(22px, 1vw + 1rem, 28px);
+    --fs-h2: clamp(32px, 2.4vw + 1rem, 56px);
+    --fs-hero: clamp(56px, 8vw + 1rem, 144px);
+    --fs-mono: clamp(14px, 0.3vw + 0.7rem, 15px);
+  }
+
+  /* ============ RESET ============ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "ss02";
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+
+  ::selection { background: var(--gold); color: var(--white); }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid transparent;
+    transition: border-color 240ms ease, background 240ms ease;
+  }
+  .nav.is-scrolled { border-bottom-color: var(--hairline); }
+  .nav__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 18px clamp(20px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .monogram {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    color: var(--blue);
+    font-variation-settings: "opsz" 14;
+  }
+  .monogram .dot { color: var(--gold); }
+  .nav__links {
+    display: flex;
+    gap: clamp(18px, 2.2vw, 32px);
+    align-items: center;
+  }
+  .nav__link {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-soft);
+    font-weight: 500;
+    position: relative;
+    padding: 4px 0;
+    transition: color 200ms ease;
+  }
+  .nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: right 280ms ease;
+  }
+  .nav__link:hover { color: var(--blue); }
+  .nav__link:hover::after { right: 0; }
+
+  @media (max-width: 820px) {
+    .nav__links { display: none; }
+  }
+
+  /* ============ LAYOUT ============ */
+  section {
+    padding: clamp(80px, 10vh, 140px) clamp(20px, 4vw, 48px);
+  }
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .hairline {
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    margin: 0 auto;
+    max-width: var(--max-width);
+    width: calc(100% - 2 * clamp(20px, 4vw, 48px));
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--fs-eyebrow);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  /* Cohesive section heading band — navy strip with gold accents on light sections */
+  .section-band {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 26px 20px;
+    background: var(--blue);
+    color: var(--peach);
+    border-radius: 2px;
+    position: relative;
+    margin-bottom: clamp(36px, 4vw, 52px);
+  }
+  .section-band::after {
+    content: "";
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    bottom: 10px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .section-band .eyebrow { color: var(--gold); }
+  .section-band .eyebrow::before { background: var(--gold); }
+  .section-band h2 {
+    color: var(--peach);
+    margin-top: 0;
+    font-size: clamp(28px, 1.8vw + 1rem, 44px);
+    line-height: 1.1;
+  }
+  @media (max-width: 540px) {
+    .section-band { padding: 16px 20px 18px; }
+    .section-band::after { left: 20px; right: 20px; }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--blue);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0;
+    font-variation-settings: "opsz" 120;
+  }
+  h2 {
+    font-size: var(--fs-h2);
+    margin-top: 18px;
+    font-weight: 400;
+  }
+  h3 {
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    font-variation-settings: "opsz" 36;
+  }
+
+  p { margin: 0; color: var(--ink); }
+
+  /* ============ HERO BANNER (Editorial typography on navy) ============ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: clamp(120px, 14vh, 170px);
+    padding-bottom: clamp(80px, 10vh, 120px);
+    background:
+      radial-gradient(ellipse 70% 50% at 85% 10%, rgba(199, 159, 70, 0.10) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, rgba(247, 230, 212, 0.06) 0%, transparent 60%),
+      var(--blue);
+    color: var(--peach);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(rgba(199, 159, 70, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  /* Editorial masthead structure */
+  .hero__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 clamp(20px, 4vw, 48px);
+    position: relative;
+    z-index: 1;
+  }
+  .masthead {
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: clamp(14px, 1.4vw, 20px) 0;
+    margin-bottom: clamp(48px, 7vw, 84px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-serif);
+    font-size: clamp(10px, 0.4vw + 0.5rem, 12px);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .masthead__center {
+    color: var(--peach);
+    font-style: italic;
+    letter-spacing: 0.18em;
+    text-transform: none;
+    font-weight: 400;
+  }
+  @media (max-width: 640px) {
+    .masthead { font-size: 9px; letter-spacing: 0.2em; }
+    .masthead__center { display: none; }
+  }
+
+  .wordmark {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 2.4vw + 0.6rem, 42px);
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    font-variation-settings: "opsz" 36;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .fip-mark {
+    font-family: var(--font-serif);
+    font-size: var(--fs-hero);
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    font-variation-settings: "opsz" 144;
+    margin: clamp(20px, 3vw, 36px) 0;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: clamp(8px, 1vw, 18px);
+  }
+  .fip-mark .sep {
+    color: var(--peach);
+    font-weight: 300;
+    font-size: 0.65em;
+  }
+  .hero__ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: clamp(28px, 3.5vw, 40px) 0;
+    color: var(--gold);
+  }
+  .hero__ornament .line {
+    width: clamp(60px, 8vw, 120px);
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero__ornament .diamond {
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: var(--gold);
+  }
+  .hero__tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(22px, 1.8vw + 0.6rem, 36px);
+    color: var(--peach);
+    font-weight: 300;
+    text-align: center;
+    margin: 0 auto clamp(16px, 2vw, 24px);
+    max-width: 720px;
+    line-height: 1.3;
+    font-variation-settings: "opsz" 36;
+  }
+  .hero__subtag {
+    font-family: var(--font-sans);
+    font-size: clamp(13px, 0.5vw + 0.6rem, 15px);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin: 0 auto clamp(40px, 5vw, 56px);
+    max-width: 760px;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  @media (max-width: 540px) {
+    .hero__subtag { letter-spacing: 0.18em; font-size: 11px; }
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--blue);
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 2px;
+    transition: background 220ms ease, color 220ms ease, transform 220ms ease, border-color 220ms ease;
+    position: relative;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 10px;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 320ms ease;
+  }
+  .btn:hover::after { transform: scaleX(1); }
+  .btn:hover { transform: translateY(-1px); }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+  .btn--ghost:hover { background: var(--blue); color: var(--white); }
+
+  /* Hero variants on navy background */
+  .hero .btn {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--blue);
+  }
+  .hero .btn::after { background: var(--blue); }
+  .hero .btn:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: var(--white); }
+  .hero .btn--ghost {
+    background: transparent;
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .hero .btn--ghost::after { background: var(--peach); }
+  .hero .btn--ghost:hover { background: var(--gold); border-color: var(--gold); color: var(--blue); }
+
+  .btn--gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--blue);
+  }
+  .btn--gold::after { background: var(--blue); }
+  .btn--gold:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: var(--white); }
+
+  .arrow { display: inline-block; transition: transform 240ms ease; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* ============ ABOUT ============ */
+  .about { background: var(--white); }
+  .about__head { margin-bottom: clamp(40px, 5vw, 64px); }
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .about__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .about__grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  .about__body { max-width: var(--reading-width); }
+  .about__lead {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 1.5vw + 0.8rem, 30px);
+    line-height: 1.4;
+    color: var(--blue);
+    font-weight: 400;
+    margin-bottom: 28px;
+    font-variation-settings: "opsz" 36;
+  }
+  .about__body p + p { margin-top: 20px; }
+  .about__body .italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--blue);
+    font-variation-settings: "opsz" 24;
+  }
+  .pillars {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  @media (max-width: 720px) {
+    .pillars { grid-template-columns: 1fr; }
+  }
+  .pillar {
+    padding: 28px 24px;
+    border-right: 1px solid var(--hairline);
+  }
+  .pillar:last-child { border-right: none; }
+  @media (max-width: 720px) {
+    .pillar { border-right: none; border-bottom: 1px solid var(--hairline); }
+    .pillar:last-child { border-bottom: none; }
+  }
+  .pillar__num {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--gold-deep);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    font-feature-settings: "tnum";
+  }
+  .pillar__name {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    color: var(--blue);
+    font-weight: 500;
+    font-variation-settings: "opsz" 36;
+  }
+  .pillar__desc {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ============ CATALOG ============ */
+  .catalog {
+    background: var(--peach-soft);
+  }
+  .section-head {
+    margin-bottom: clamp(40px, 5vw, 64px);
+    max-width: 760px;
+  }
+  .section-head__body {
+    margin-top: 18px;
+    font-size: var(--fs-lead);
+    color: var(--blue-soft);
+    line-height: 1.5;
+  }
+  .section-head p {
+    margin-top: 18px;
+    font-size: var(--fs-lead);
+    color: var(--blue-soft);
+    line-height: 1.5;
+  }
+
+  .cat-block { margin-bottom: clamp(56px, 7vw, 88px); }
+  .cat-block:last-child { margin-bottom: 0; }
+  .cat-block__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--blue);
+    margin-bottom: clamp(28px, 3.5vw, 40px);
+  }
+  .cat-block__title {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 2vw + 0.8rem, 40px);
+    color: var(--blue);
+    font-weight: 400;
+    font-variation-settings: "opsz" 60;
+  }
+  .cat-block__sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--gold-deep);
+    font-size: clamp(13px, 0.4vw + 0.6rem, 15px);
+    font-weight: 400;
+    text-align: right;
+    max-width: 50%;
+  }
+  @media (max-width: 640px) {
+    .cat-block__head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .cat-block__sub { text-align: left; max-width: 100%; }
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(20px, 2.4vw, 28px);
+  }
+  @media (max-width: 820px) {
+    .cat-grid { grid-template-columns: 1fr; }
+  }
+
+  .product {
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    padding: clamp(24px, 3vw, 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: transform 320ms ease, box-shadow 320ms ease, border-color 320ms ease;
+    border-radius: 2px;
+  }
+  .product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -24px rgba(15, 42, 85, 0.18);
+    border-color: var(--gold-soft);
+  }
+  .product__cover {
+    aspect-ratio: 4 / 5;
+    background: var(--peach-soft);
+    border: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 320ms ease;
+  }
+  .product__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 480ms ease;
+  }
+  .product:hover .product__cover { border-color: var(--gold-soft); }
+  .product:hover .product__cover img { transform: scale(1.02); }
+  .product__cover__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--blue);
+    color: var(--gold);
+    font-family: var(--font-sans);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    font-weight: 600;
+    z-index: 2;
+  }
+
+  .product__meta { display: flex; flex-direction: column; gap: 6px; }
+  .product__eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 600;
+  }
+  .product__title {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 1.4vw + 0.6rem, 24px);
+    color: var(--blue);
+    font-weight: 500;
+    line-height: 1.25;
+    font-variation-settings: "opsz" 36;
+  }
+  .product__sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--gold-deep);
+    font-size: 14px;
+    line-height: 1.4;
+    font-variation-settings: "opsz" 24;
+    margin-top: 4px;
+  }
+  .product__price {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    color: var(--blue);
+    font-weight: 500;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+    margin-top: 8px;
+  }
+  .product__desc {
+    color: var(--blue-soft);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .product__cta { margin-top: auto; }
+
+  /* ============ SAMPLES ============ */
+  .samples { background: var(--white); }
+  .samples__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.4vw, 28px);
+  }
+  @media (max-width: 820px) {
+    .samples__grid { grid-template-columns: 1fr; }
+  }
+  .sample {
+    border: 1px solid var(--hairline);
+    padding: clamp(24px, 3vw, 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--cream);
+    border-radius: 2px;
+    transition: border-color 240ms ease, transform 240ms ease;
+  }
+  .sample:hover { border-color: var(--gold-soft); transform: translateY(-2px); }
+  .sample__kind {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    font-weight: 600;
+  }
+  .sample__title {
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 1vw + 0.6rem, 22px);
+    color: var(--blue);
+    font-weight: 500;
+    line-height: 1.3;
+    font-variation-settings: "opsz" 36;
+  }
+  .sample__excerpt {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--blue-soft);
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 300;
+    font-variation-settings: "opsz" 24;
+  }
+  .sample__link {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 600;
+    position: relative;
+    width: fit-content;
+  }
+  .sample__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -2px;
+    height: 1px;
+    background: var(--gold);
+    transition: right 280ms ease;
+  }
+  .sample__link:hover::after { right: 0; }
+  .samples__note {
+    margin-top: clamp(32px, 4vw, 48px);
+    text-align: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 15px;
+    font-variation-settings: "opsz" 24;
+  }
+
+  /* ============ BOOK ME ============ */
+  .bookme {
+    background: var(--blue);
+    color: var(--white);
+  }
+  .bookme h2 { color: var(--white); }
+  .bookme .eyebrow { color: var(--gold); }
+  .bookme .eyebrow::before { background: var(--gold); }
+  /* Inverted section-band on the dark Book Me section */
+  .bookme .section-band {
+    background: rgba(199, 159, 70, 0.08);
+    border: 1px solid var(--gold);
+    color: var(--peach);
+  }
+  .bookme .section-band::after { background: var(--gold); opacity: 0.6; }
+  .bookme__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .bookme__grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .bookme__lede {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 1.2vw + 0.7rem, 26px);
+    line-height: 1.45;
+    color: var(--peach);
+    font-weight: 300;
+    margin-top: 28px;
+    font-style: italic;
+    font-variation-settings: "opsz" 36;
+  }
+  .bookme__list {
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(199, 159, 70, 0.3);
+  }
+  .bookme__list li {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(199, 159, 70, 0.3);
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 15px;
+    color: var(--peach);
+  }
+  .bookme__list .num {
+    font-family: var(--font-serif);
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    min-width: 28px;
+  }
+
+  .form {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(199, 159, 70, 0.4);
+    padding: clamp(28px, 3.5vw, 40px);
+    border-radius: 2px;
+  }
+  .form-embed {
+    background: var(--white);
+    border: 1px solid rgba(199, 159, 70, 0.4);
+    border-radius: 2px;
+    padding: 12px;
+    overflow: hidden;
+  }
+  .form-embed iframe {
+    display: block;
+    width: 100%;
+    min-height: 1100px;
+    border: 0;
+    background: var(--white);
+  }
+  .form-embed .form__fallback {
+    color: rgba(15, 42, 85, 0.7);
+    padding: 14px 8px 4px;
+    margin-top: 4px;
+  }
+  .form-embed .form__fallback a {
+    color: var(--gold-deep);
+    border-bottom-color: rgba(160, 127, 46, 0.5);
+  }
+  .form-embed .form__fallback a:hover { border-bottom-color: var(--gold-deep); }
+  .form__block {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(199, 159, 70, 0.18);
+  }
+  .form__block:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 24px;
+  }
+  .form__block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .form__block-num {
+    font-family: var(--font-serif);
+    color: var(--gold);
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+  .form__block-title {
+    font-family: var(--font-sans);
+    color: var(--peach);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Calendly + fallback CTA row */
+  .form__cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 6px;
+  }
+  .form__calendly {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--peach);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+  }
+  .form__calendly:hover {
+    background: var(--gold);
+    color: var(--blue);
+    transform: translateY(-1px);
+  }
+  .form__or {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: rgba(245, 238, 224, 0.5);
+    font-size: 14px;
+  }
+  .form__fallback {
+    margin-top: 18px;
+    font-size: 13px;
+    color: rgba(245, 238, 224, 0.7);
+    font-family: var(--font-sans);
+  }
+  .form__fallback a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(199, 159, 70, 0.4);
+    transition: border-color 200ms ease;
+  }
+  .form__fallback a:hover { border-color: var(--gold); }
+
+  /* What happens next panel */
+  .bookme__process {
+    margin-top: 40px;
+    padding: 28px;
+    background: rgba(199, 159, 70, 0.06);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 2px 2px 0;
+  }
+  .bookme__process-title {
+    font-family: var(--font-sans);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .bookme__process-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .bookme__process-list li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .bookme__process-list .step {
+    font-family: var(--font-serif);
+    color: var(--gold);
+    font-size: 18px;
+    font-style: italic;
+  }
+  .bookme__process-list .desc {
+    font-family: var(--font-sans);
+    color: var(--peach);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .bookme__process-list .desc strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+  .form__row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+  .form__row--two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 540px) {
+    .form__row--two { grid-template-columns: 1fr; }
+  }
+  .form__label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .form__input,
+  .form__select,
+  .form__textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(245, 238, 224, 0.18);
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    border-radius: 2px;
+    transition: border-color 200ms ease, background 200ms ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form__textarea { resize: vertical; min-height: 120px; font-family: var(--font-sans); }
+  .form__input::placeholder,
+  .form__textarea::placeholder { color: rgba(245, 238, 224, 0.4); }
+  .form__input:focus,
+  .form__select:focus,
+  .form__textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .form__select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path fill='%23C79F46' d='M6 8L0 0h12z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 10px 6px;
+    padding-right: 38px;
+  }
+  .form__select option { background: var(--blue-deep); color: var(--white); }
+  .form__submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    color: var(--blue);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 200ms ease, transform 200ms ease;
+    cursor: pointer;
+  }
+  .form__submit:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: var(--white); transform: translateY(-1px); }
+  .form__note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: rgba(245, 238, 224, 0.55);
+    letter-spacing: 0.04em;
+  }
+
+  /* ============ NEWSLETTER ============ */
+  .newsletter {
+    background: var(--peach);
+    color: var(--blue);
+  }
+  .newsletter__inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .newsletter__lede {
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 1vw + 0.7rem, 22px);
+    line-height: 1.5;
+    color: var(--blue-soft);
+    margin: 24px 0 36px;
+    font-style: italic;
+    font-weight: 300;
+    font-variation-settings: "opsz" 36;
+  }
+  .newsletter__form {
+    display: flex;
+    gap: 0;
+    max-width: 520px;
+    margin: 0 auto;
+    border: 1px solid var(--blue);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .newsletter__input {
+    flex: 1;
+    padding: 16px 20px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    outline: none;
+  }
+  .newsletter__input::placeholder { color: rgba(26, 34, 56, 0.4); }
+  .newsletter__submit {
+    padding: 16px 28px;
+    background: var(--blue);
+    border: none;
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 200ms ease;
+    cursor: pointer;
+  }
+  .newsletter__submit:hover { background: var(--blue-deep); }
+  @media (max-width: 540px) {
+    .newsletter__form { flex-direction: column; }
+    .newsletter__submit { width: 100%; }
+  }
+  .newsletter__note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--blue-soft);
+    letter-spacing: 0.04em;
+  }
+
+  /* ============ CONTACT ============ */
+  .contact { background: var(--white); }
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .contact__grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  .contact__note {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 1.3vw + 0.7rem, 26px);
+    line-height: 1.4;
+    color: var(--blue);
+    font-weight: 400;
+    font-variation-settings: "opsz" 36;
+    margin-top: 28px;
+  }
+  .contact__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .contact__list li {
+    border-bottom: 1px solid var(--hairline);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .contact__label {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .contact__value {
+    font-family: var(--font-serif);
+    font-size: clamp(15px, 1vw + 0.4rem, 18px);
+    color: var(--blue);
+    font-weight: 400;
+    text-align: right;
+    position: relative;
+    transition: color 200ms ease;
+    font-variation-settings: "opsz" 24;
+    word-break: break-word;
+  }
+  .contact__value::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -2px;
+    height: 1px;
+    background: var(--gold);
+    transition: right 280ms ease;
+  }
+  a.contact__value:hover::after { right: 0; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    background: var(--white);
+    border-top: 1px solid var(--hairline);
+    padding: 56px clamp(20px, 4vw, 48px) 40px;
+  }
+  .footer__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: end;
+  }
+  @media (max-width: 720px) {
+    .footer__inner { grid-template-columns: 1fr; gap: 24px; }
+  }
+  .footer__brand {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--blue);
+    letter-spacing: 0.18em;
+    font-variation-settings: "opsz" 36;
+  }
+  .footer__brand .dot { color: var(--gold); }
+  .footer__tag {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--blue-soft);
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 300;
+    font-variation-settings: "opsz" 14;
+  }
+  .footer__nav {
+    display: flex;
+    gap: 28px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 720px) {
+    .footer__nav { justify-content: flex-start; }
+  }
+  .footer__nav a {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--blue-soft);
+    font-weight: 500;
+    position: relative;
+    padding: 4px 0;
+  }
+  .footer__nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: right 280ms ease;
+  }
+  .footer__nav a:hover::after { right: 0; }
+  .footer__bottom {
+    max-width: var(--max-width);
+    margin: 40px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .footer__bottom .sep { color: var(--gold); margin: 0 10px; }
+
+  /* ============ MISC ============ */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--blue);
+    color: var(--white);
+    padding: 8px 16px;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 16px; top: 16px; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* Form success */
+  .form__success {
+    display: none;
+    padding: 20px;
+    background: rgba(199, 159, 70, 0.12);
+    border: 1px solid var(--gold);
+    color: var(--peach);
+    font-family: var(--font-serif);
+    font-style: italic;
+    text-align: center;
+    border-radius: 2px;
+    margin-top: 20px;
+    font-variation-settings: "opsz" 24;
+  }
+  .form__success.is-visible { display: block; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="monogram" aria-label="Favour Ink and Pages, F.I.P">F<span class="dot">.</span>I<span class="dot">.</span>P</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="#about">About</a>
+      <a class="nav__link" href="#catalog">Catalogue</a>
+      <a class="nav__link" href="#samples">Samples</a>
+      <a class="nav__link" href="#bookme">Book Me</a>
+      <a class="nav__link" href="#newsletter">Newsletter</a>
+      <a class="nav__link" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO (Editorial Banner) ============ -->
+  <section class="hero" id="top">
+    <div class="hero__inner">
+
+      <div class="masthead">
+        <span>Est. West Africa</span>
+        <span class="masthead__center">a quiet writing studio</span>
+        <span>Vol. MMXXVI</span>
+      </div>
+
+      <div class="wordmark">FAVOUR INK &amp; PAGES</div>
+
+      <div class="fip-mark" aria-hidden="true">
+        F<span class="sep">.</span>I<span class="sep">.</span>P
+      </div>
+
+      <div class="hero__ornament" aria-hidden="true">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line"></span>
+      </div>
+
+      <p class="hero__tagline">quietly written. beautifully delivered.</p>
+
+      <div class="cta-row">
+        <a class="btn" href="#catalog">See the catalogue <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="#bookme">Book me to write</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="hairline" role="separator" aria-hidden="true"></div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about__head">
+        <div class="section-band">
+          <span class="eyebrow">About</span>
+          <h2>The quiet writing studio.</h2>
+        </div>
+      </div>
+      <div class="about__grid">
+        <div></div>
+        <div class="about__body">
+          <p class="about__lead">
+            <span class="italic">Author, brand builder, ghostwriter, and ebook strategist.</span> Favour Ink &amp; Pages writes for senior operators, founders, and creators who want their voice on the page without doing the writing themselves. I help coaches and creators turn their ideas into a piece that actually gets read.
+          </p>
+          <p>
+            I write books across <span class="italic">personal development, faith, tech and AI, and edtech materials</span>. The work moves in three directions: long-form ghostwriting for newsletters, LinkedIn articles, and books; digital products that teach the craft and the business behind it; and high-converting lead magnets for coaches, creators, and founders who need a tool that does the qualifying for them.
+          </p>
+          <p>
+            I build tools for <span class="italic">creators, freelancers, and ghostwriters</span> because that is exactly what I do every day. Every project carries the same standard. Edited carefully. Delivered quietly. Built to read like the person who hired it.
+          </p>
+          <p>
+            No noise. No volume games. A small studio operating with the patience and restraint of a literary house.
+          </p>
+        </div>
+      </div>
+
+      <div class="pillars" role="list">
+        <div class="pillar" role="listitem">
+          <div class="pillar__num">01</div>
+          <div class="pillar__name">Ghostwriting</div>
+          <div class="pillar__desc">Books, newsletters, and LinkedIn for senior voices.</div>
+        </div>
+        <div class="pillar" role="listitem">
+          <div class="pillar__num">02</div>
+          <div class="pillar__name">Digital Products</div>
+          <div class="pillar__desc">Ebooks, playbooks, and lead magnets for creators.</div>
+        </div>
+        <div class="pillar" role="listitem">
+          <div class="pillar__num">03</div>
+          <div class="pillar__name">Lead Magnets</div>
+          <div class="pillar__desc">High-converting lead magnets for coaches, creators, and founders.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hairline" role="separator" aria-hidden="true"></div>
+
+  <!-- ============ CATALOGUE ============ -->
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-band">
+          <span class="eyebrow">The Catalogue</span>
+          <h2>Quiet tools for writers, freelancers, and educators.</h2>
+        </div>
+        <p>Field-tested resources across three categories. Pick the section that fits where you are right now.</p>
+      </div>
+
+      <!-- ============ EBOOKS ============ -->
+      <div class="cat-block">
+        <div class="cat-block__head">
+          <h3 class="cat-block__title">Ebooks</h3>
+          <p class="cat-block__sub">Long-form reading for personal growth, faith, and the edtech shift.</p>
+        </div>
+        <div class="cat-grid">
+
+          <!-- Beyond the Diploma -->
+          <article class="product">
+            <div class="product__cover">
+              <span class="product__cover__badge">Bestseller</span>
+              <img src="covers/beyond-the-diploma.png" alt="Beyond the Diploma — book cover" loading="lazy" />
+            </div>
+            <div class="product__meta">
+              <span class="product__eyebrow">Ebook · 39 pages</span>
+              <h3 class="product__title">Beyond the Diploma</h3>
+              <p class="product__sub">Turning your knowledge and skills into a life that pays.</p>
+              <p class="product__price">&#8358;4,999</p>
+            </div>
+            <p class="product__desc">The friend-to-friend playbook for the Nigerian graduate who is done waiting. Inside: the four traps to escape, a full personal inventory, line-by-line LinkedIn setup, the five income doors, freelance pricing for local and international clients, a 90-day income plan, and templates for pitches, proposals, and product launches.</p>
+            <a class="btn btn--gold product__cta" href="https://selar.com/d757657779" target="_blank" rel="noopener noreferrer">Get it on Selar <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <!-- The Uncomfortable Season -->
+          <article class="product">
+            <div class="product__cover">
+              <img src="covers/uncomfortable-season.png" alt="The Uncomfortable Season — book cover" loading="lazy" />
+            </div>
+            <div class="product__meta">
+              <span class="product__eyebrow">Ebook · Faith meets Growth</span>
+              <h3 class="product__title">The Uncomfortable Season</h3>
+              <p class="product__sub">What to do when you are overqualified, underpaid, and still believing.</p>
+              <p class="product__price">&#8358;3,000</p>
+            </div>
+            <p class="product__desc">The honest conversation nobody is having with you. Five practical frameworks, a positioning strategy for becoming undeniable while nobody is watching, real money habits for a tight income, a breakthrough prep checklist, scripture, prayers, and journaling prompts. Not a book about sitting still. A book about building with purpose while you wait.</p>
+            <a class="btn btn--gold product__cta" href="https://selar.com/46uxv86lf7" target="_blank" rel="noopener noreferrer">Get it on Selar <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <!-- Teach Smarter Not Harder -->
+          <article class="product">
+            <div class="product__cover">
+              <img src="covers/teach-smarter.png" alt="Teach Smarter Not Harder — book cover" loading="lazy" />
+            </div>
+            <div class="product__meta">
+              <span class="product__eyebrow">Ebook · EdTech</span>
+              <h3 class="product__title">Teach Smarter, Not Harder</h3>
+              <p class="product__sub">The teacher&rsquo;s guide to AI. A practical guide for Nigerian teachers.</p>
+              <p class="product__price">&#8358;4,999</p>
+            </div>
+            <p class="product__desc">Hand the boring parts of teaching to AI tools like ChatGPT, Gemini, and Copilot. Ten chapters of copy-paste prompts built for Nigerian classrooms: lesson notes in the Nigerian format, quizzes and worksheets in minutes, end-of-term comments, parent messages, and weekly planning so you stop cramming on Sundays.</p>
+            <a class="btn btn--gold product__cta" href="https://selar.com/8nqd66b8sf" target="_blank" rel="noopener noreferrer">Get it on Selar <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <!-- The AI Starter Bible -->
+          <article class="product">
+            <div class="product__cover">
+              <img src="covers/ai-starter-bible.png" alt="The AI Starter Bible — book cover" loading="lazy" />
+            </div>
+            <div class="product__meta">
+              <span class="product__eyebrow">Ebook · Tech &amp; AI</span>
+              <h3 class="product__title">The AI Starter Bible</h3>
+              <p class="product__sub">Which tools to use, what they are for, and the exact words that get you powerful results.</p>
+              <p class="product__price">&#8358;4,999</p>
+            </div>
+            <p class="product__desc">For the complete beginner who tried AI once and closed the tab. The P.O.W.E.R prompting framework, 18 AI tools organized by what they do best, 21 ready-to-use prompt templates, and direct URLs to every tool. Built for content creators, freelancers, small business owners, and students. You are not late. You are right on time.</p>
+            <a class="btn btn--gold product__cta" href="https://selar.com/6e571w991o" target="_blank" rel="noopener noreferrer">Get it on Selar <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ============ PLAYBOOKS ============ -->
+      <div class="cat-block">
+        <div class="cat-block__head">
+          <h3 class="cat-block__title">Playbooks</h3>
+          <p class="cat-block__sub">Working systems for freelancers, ghostwriters, and creators online.</p>
+        </div>
+        <div class="cat-grid">
+
+          <!-- Upwork Proposal Vault -->
+          <article class="product">
+            <div class="product__cover">
+              <img src="covers/upwork-proposal-vault.png" alt="The Upwork Proposal Vault — playbook cover" loading="lazy" />
+            </div>
+            <div class="product__meta">
+              <span class="product__eyebrow">Premium Freelancer Playbook</span>
+              <h3 class="product__title">The Upwork Proposal Vault</h3>
+              <p class="product__sub">The proposal system that turns Upwork from a lottery into a job board you can actually win on.</p>
+              <p class="product__price">&#8358;7,000</p>
+            </div>
+            <p class="product__desc">The 6-part proposal framework, 12 fill-in-the-blank templates across the highest-demand niches (ghostwriting, blog writing, email copy, sales pages, LinkedIn profiles, and more), 8 follow-up scripts, the profile rewrite formula, rate negotiation scripts, and a 30-day Upwork sprint plan from profile to first paid client.</p>
+            <a class="btn btn--gold product__cta" href="https://selar.com/xb7g755483" target="_blank" rel="noopener noreferrer">Get it on Selar <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ============ LEAD MAGNETS / SWIPE FILES ============ -->
+      <div class="cat-block">
+        <div class="cat-block__head">
+          <h3 class="cat-block__title">Swipe Files</h3>
+          <p class="cat-block__sub">Quick wins. Field-tested hooks and frameworks you can use today.</p>
+        </div>
+        <div class="cat-grid">
+
+          <!-- LinkedIn Hooks Swipe File -->
+          <article class="product">
+            <div class="product__cover">
+              <img src="covers/linkedin-hooks.png" alt="The LinkedIn Hooks Swipe File — cover" loading="lazy" />
+            </div>
+            <div class="product__meta">
+              <span class="product__eyebrow">Premium Content Playbook · 26 pages</span>
+              <h3 class="product__title">The LinkedIn Hooks Swipe File</h3>
+              <p class="product__sub">150 plug-and-play hooks that turn scrolls into clients.</p>
+              <p class="product__price">&#8358;5,999</p>
+            </div>
+            <p class="product__desc">150 hooks across 10 categories (Authority, Story, Contrarian, Confession, Prediction, Curiosity Gap, and more), 12 hook formulas with worked examples, 5 post structures that convert, 50 calls-to-action sorted by goal, the ghostwriter&rsquo;s hook bank, and the posting rhythm rules for the 2026 algorithm.</p>
+            <a class="btn btn--gold product__cta" href="https://selar.com/76g2k677xy" target="_blank" rel="noopener noreferrer">Get it on Selar <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="hairline" role="separator" aria-hidden="true"></div>
+
+  <!-- ============ SAMPLES ============ -->
+  <section class="samples" id="samples">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-band">
+          <span class="eyebrow">Samples</span>
+          <h2>Ghostwritten. Published quietly.</h2>
+        </div>
+        <p>A small selection of articles, stories, and posts written under other names. Links and excerpts added as permissions allow.</p>
+      </div>
+
+      <div class="samples__grid">
+
+        <article class="sample">
+          <span class="sample__kind">Article</span>
+          <h3 class="sample__title">LinkedIn thought leadership piece</h3>
+          <p class="sample__excerpt">A 1,400-word essay on quiet leadership for a fintech operator. Ranked in top 1% engagement that month.</p>
+          <a class="sample__link" href="#bookme">Sample available on request →</a>
+        </article>
+
+        <article class="sample">
+          <span class="sample__kind">Story</span>
+          <h3 class="sample__title">Personal essay (faith &amp; growth)</h3>
+          <p class="sample__excerpt">Long-form narrative writing for a faith publication. Reader letters still arrive about it eight months later.</p>
+          <a class="sample__link" href="#bookme">Sample available on request →</a>
+        </article>
+
+        <article class="sample">
+          <span class="sample__kind">Blog</span>
+          <h3 class="sample__title">Tech blog · Founder voice</h3>
+          <p class="sample__excerpt">A how-we-built-it blog post for an AI startup. Translated a CEO's voice notes into a 2,000-word build log.</p>
+          <a class="sample__link" href="#bookme">Sample available on request →</a>
+        </article>
+
+        <article class="sample">
+          <span class="sample__kind">Newsletter</span>
+          <h3 class="sample__title">Weekly newsletter issue</h3>
+          <p class="sample__excerpt">Edited and ghostwritten newsletter for a senior consultant. Open rate held above 52% across the engagement.</p>
+          <a class="sample__link" href="#bookme">Sample available on request →</a>
+        </article>
+
+        <article class="sample">
+          <span class="sample__kind">Article</span>
+          <h3 class="sample__title">EdTech feature article</h3>
+          <p class="sample__excerpt">A reported piece on AI in the African classroom. Interviews translated into a clean, accessible read for educators.</p>
+          <a class="sample__link" href="#bookme">Sample available on request →</a>
+        </article>
+
+        <article class="sample">
+          <span class="sample__kind">Story</span>
+          <h3 class="sample__title">Ghostwritten short fiction</h3>
+          <p class="sample__excerpt">A 3,000-word literary short story for a private commission. Delivered as a polished, ready-to-publish manuscript.</p>
+          <a class="sample__link" href="#bookme">Sample available on request →</a>
+        </article>
+
+      </div>
+
+      <p class="samples__note">Most ghostwritten work stays under a non-disclosure agreement. Request a sample pack through the form below and I will share what I am free to show.</p>
+    </div>
+  </section>
+
+  <div class="hairline" role="separator" aria-hidden="true"></div>
+
+  <!-- ============ BOOK ME ============ -->
+  <section class="bookme" id="bookme">
+    <div class="container">
+      <div class="bookme__grid">
+        <div>
+          <div class="section-band">
+            <span class="eyebrow">Book Me</span>
+            <h2>Writing that earns its place on the page.</h2>
+          </div>
+          <p class="bookme__lede">Open to full business bookings, from one-time projects to monthly retainers. Tell me what you are building and I will reply within 48 hours.</p>
+
+          <ul class="bookme__list">
+            <li><span class="num">01</span><span>Ghostwriting for books, newsletters, LinkedIn</span></li>
+            <li><span class="num">02</span><span>Long-form articles and editorial features</span></li>
+            <li><span class="num">03</span><span>Lead magnets for coaches, creators, and founders</span></li>
+            <li><span class="num">04</span><span>Ebook development and digital product writing</span></li>
+          </ul>
+
+          <div class="bookme__process">
+            <div class="bookme__process-title">What happens next</div>
+            <ul class="bookme__process-list">
+              <li>
+                <span class="step">01</span>
+                <span class="desc"><strong>You send this.</strong> Tell me what you are building. The detail you give me here shapes the reply you get back.</span>
+              </li>
+              <li>
+                <span class="step">02</span>
+                <span class="desc"><strong>I read it within 48 hours.</strong> Every inquiry lands in favourinkandpages@gmail.com and gets a personal read, not an auto-reply.</span>
+              </li>
+              <li>
+                <span class="step">03</span>
+                <span class="desc"><strong>You hear back from me directly.</strong> Either a written reply with next steps and a quote range, or a short call link if the project needs a conversation first.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-embed">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSdbWuIUHtM8NB2qblp0n-T2qmpclbImH6huZ6yigjAJ9cxp0A/viewform?embedded=true"
+            width="100%"
+            height="1100"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="Book Me — Favour Ink & Pages"
+            loading="lazy">
+            Loading…
+          </iframe>
+          <p class="form__fallback">Prefer to write directly? Reach me at <a href="mailto:favourinkandpages@gmail.com">favourinkandpages@gmail.com</a>. I reply within 48 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hairline" role="separator" aria-hidden="true"></div>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter__inner">
+      <div class="section-band" style="margin-left:auto;margin-right:auto;">
+        <span class="eyebrow">Newsletter</span>
+        <h2>The quiet newsletter on writing for money.</h2>
+      </div>
+      <p class="newsletter__lede">Every other Sunday. Honest writing about earning quietly online.</p>
+
+      <form class="newsletter__form" action="https://embeds.beehiiv.com/" method="post">
+        <label for="news-email" class="visually-hidden" style="position:absolute;left:-9999px;">Email address</label>
+        <input
+          class="newsletter__input"
+          type="email"
+          id="news-email"
+          name="email"
+          placeholder="your@email.com"
+          required
+          autocomplete="email"
+        />
+        <button type="submit" class="newsletter__submit">Subscribe</button>
+      </form>
+
+      <p class="newsletter__note">No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <div class="hairline" role="separator" aria-hidden="true"></div>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+        <div>
+          <div class="section-band">
+            <span class="eyebrow">Contact</span>
+            <h2>Let&rsquo;s talk.</h2>
+          </div>
+          <p class="contact__note">
+            For commissions, sample requests, or quiet collaborations. Replies within 48 hours.
+          </p>
+        </div>
+        <ul class="contact__list">
+          <li>
+            <span class="contact__label">Email</span>
+            <a class="contact__value" href="mailto:favourinkandpages@gmail.com">favourinkandpages@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact__label">Studio</span>
+            <span class="contact__value">West Africa</span>
+          </li>
+          <li>
+            <span class="contact__label">Response</span>
+            <span class="contact__value">Within 48 hours</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__brand">F<span class="dot">.</span>I<span class="dot">.</span>P</div>
+      <div class="footer__tag">quietly written. beautifully delivered.</div>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#catalog">Catalogue</a>
+      <a href="#samples">Samples</a>
+      <a href="#bookme">Book Me</a>
+      <a href="#newsletter">Newsletter</a>
+    </nav>
+  </div>
+  <div class="footer__bottom">
+    &copy; 2026 Favour Ink &amp; Pages <span class="sep">&middot;</span> quietly written. beautifully delivered.
+  </div>
+</footer>
+
+<script>
+  // Nav border on scroll
+  (function() {
+    var nav = document.getElementById('nav');
+    var threshold = 24;
+    function onScroll() {
+      if (window.scrollY > threshold) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // Book Me form: keep reply-to synced + show success state
+  (function() {
+    var form = document.getElementById('bookme-form');
+    if (!form) return;
+    var emailField = document.getElementById('email');
+    var replyto = document.getElementById('replyto-field');
+    emailField.addEventListener('input', function() { replyto.value = emailField.value; });
+
+    form.addEventListener('submit', function(e) {
+      // If Formspree ID not yet replaced, fall back to mailto so the user is not stranded
+      if (form.action.indexOf('REPLACE_WITH_FORM_ID') !== -1) {
+        e.preventDefault();
+        var subject = encodeURIComponent('Book Me inquiry from ' + (document.getElementById('name').value || ''));
+        var body = encodeURIComponent(
+          'Name: ' + document.getElementById('name').value + '\n' +
+          'Email: ' + document.getElementById('email').value + '\n' +
+          'Role/Company: ' + document.getElementById('role').value + '\n' +
+          'Project type: ' + document.getElementById('project').value + '\n' +
+          'Timeline: ' + document.getElementById('timeline').value + '\n' +
+          'Budget: ' + document.getElementById('budget').value + '\n\n' +
+          'Message:\n' + document.getElementById('message').value
+        );
+        window.location.href = 'mailto:favourinkandpages@gmail.com?subject=' + subject + '&body=' + body;
+        return;
+      }
+      // Async submit when Formspree is configured
+      e.preventDefault();
+      var data = new FormData(form);
+      fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(function(res) {
+        if (res.ok) {
+          form.reset();
+          document.getElementById('form-success').classList.add('is-visible');
+        } else {
+          alert('Something went wrong. Please email favourinkandpages@gmail.com directly.');
+        }
+      }).catch(function() {
+        alert('Network issue. Please email favourinkandpages@gmail.com directly.');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
